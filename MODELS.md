@@ -171,7 +171,7 @@ The largest diffraction parameter v across the sampled path determines the singl
 - **Outdoor service** means the strongest calculable signal meets the threshold, the strongest sector receives the handset and the sector lies within the cell range. A cell with no calculated link is unknown.
 - **Indoor service** means the same holds after the building entry loss in both directions.
 - **Downlink only** means the cell meets the threshold but a handset there cannot reach its strongest sector, or lies beyond the cell range. These cells are not counted as served.
-- Project-wide totals count a cell once when any network serves it. CSV and GeoJSON exports contain one row per network for each valid cell centre, with its signal, outdoor and indoor service, and any downlink-only reason.
+- Project-wide totals count a cell once when any network serves it. CSV and GeoJSON exports from the app include served grid points. The underlying study engine can also return all valid points and the reason for downlink-only reception.
 
 Grid dimensions adapt to the selected 65,536-, 262,144- or 1,048,576-cell ceiling. New studies use high detail and target a 50 m cell spacing. The reported spacing is nominal. Area sums use each row’s spherical cell area, `R² × Δlongitude × [sin(north latitude) − sin(south latitude)]`, with angles in radians. Disk boundaries and coverage contours are sampled at cell centres, so their estimated areas change with resolution. Covered area divided by eligible area includes unknown territory in the denominator. Dividing by valid area describes only the area with computed predictions.
 
@@ -192,6 +192,7 @@ node --test tests/*.test.cjs
 - [Seven uplink tests](tests/uplink.test.cjs) check sensitivity, link margins, downlink-only classification, grid totals, CSV and GeoJSON fields, input validation and earlier project settings.
 - [Four population tests](tests/population-bundles.test.cjs) decode the census bundles, compare their totals with the reference counts and check placement at sample locations including Coventry, Detroit and Windsor, Whitehorse and the Atlantic Ocean.
 - [Two Coventry tests](tests/coventry.test.cjs) check the synthetic readings and reproduce the example grid, including its downlink-only area.
+- [Six international tests](tests/global.test.cjs) verify offline lookup and terrain-based coverage calculations in Nairobi, São Paulo, Tokyo, Sydney, Toronto and Lisbon.
 
 For the default LTE uplink, two 180 kHz resource blocks, a 3 dB noise figure, a −1 dB SINR requirement and a 1 dB interference margin give **−115.4370 dBm** receiver sensitivity. At 40 dBm per port on a 20 MHz channel, a 23 dBm handset on the same frequency needs **−129.2288 dBm** RSRP to reach that threshold. The configured downlink threshold can impose a stronger requirement.
 

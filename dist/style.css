@@ -267,8 +267,12 @@ dialog::backdrop{background:#0003}
 .empty-project{width:340px;padding:14px;background:#fff;border:1px solid #b7c8ce;border-radius:6px;box-shadow:0 3px 15px #0c344222}
 .empty-project strong{display:flex;align-items:center;gap:8px;font-size:16px;color:#16394a}
 .empty-project p{color:#425765;font-size:13px;line-height:1.45;margin:9px 0 12px}
-#emptyExample{background:#0d626b;color:#fff;border:1px solid #0c5760}
-#emptyExample:hover{background:#15454f}
+#emptyFind{background:#0d626b;color:#fff;border:1px solid #0c5760}
+#emptyFind:hover{background:#15454f}
+#coordinateSearch:focus{outline:2px solid #0d626b;outline-offset:2px}
+#emptyExample{margin-top:10px;padding:3px 0;color:#0d626b;background:none;border:none;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+#emptyExample:hover{color:#052d37}
+@media(pointer:coarse){#emptyExample{min-height:36px}}
 .empty-project div,.calculation-state{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 .empty-project .btn{min-height:32px;padding:4px 9px;border-radius:4px}
 .calculation-state{top:auto;bottom:29px}

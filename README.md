@@ -1,48 +1,61 @@
 # Hyperion RF Planner
 
-**Your mast can reach the phone. Can the phone reach back?**
+**Plan a mobile network anywhere in the world, straight from your browser.**
 
-Place a mast, aim the antennas and see where people could get service indoors and out. Hyperion puts 2G, 3G, 4G and 5G radio planning in your browser. No account, API key or installation required.
+Search for a city, place a mast and see how far the signal could travel. Turn the antenna, change the frequency or move the site and see the map change with you. Hyperion checks the path in both directions, from mast to phone and back again, so you can plan for service indoors and out.
 
-[**Open Hyperion RF Planner**](https://lodestarnetworks.github.io/hyperion-rf-planner/) &nbsp; | &nbsp; [Download for offline use](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest) &nbsp; | &nbsp; [How the models work](MODELS.md)
+[**Launch the planner**](https://lodestarnetworks.github.io/hyperion-rf-planner/) &nbsp; | &nbsp; [Download for offline use](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest) &nbsp; | &nbsp; [Explore the radio models](MODELS.md)
 
-[![Predicted signal strength from three illustrative LTE sites in Coventry, shown in Hyperion RF Planner](docs/coventry.png)](https://lodestarnetworks.github.io/hyperion-rf-planner/)
+No account, subscription or API key. Run the calculations on your own device, from a single rural site to a multi-carrier 2G, 3G, 4G or 5G study.
 
-## Find the missing 5.97 km²
+[![An illustrative LTE signal map in Hyperion RF Planner](docs/coventry.png)](https://lodestarnetworks.github.io/hyperion-rf-planner/)
 
-Open the planner and choose **Try the example**. Three fictional sites cover parts of Coventry. In this simulation, **1,064 grid points** receive enough signal from a mast but the phone cannot reach it in return. Count those points as service and the map overstates outdoor coverage by **5.97 km²**.
+*An example LTE prediction for Coventry, UK. All three sites are fictional.*
 
-1. Start with **RSRP signal level** to see the signal arriving at the phone.
-2. Switch the coverage menu to **Indoor and outdoor**. Dark blue shows predicted service indoors and outdoors. Light blue shows outdoor service only.
-3. Click a location to inspect its terrain profile and link budget. Open **Study results** to see where the return path falls short and how many residents could get service.
-4. Expand **Sites** and untick **Stoke**. Watch how the footprint changes, then turn it back on.
+## Start anywhere
 
-[![Coventry in the indoor and outdoor service view, with the same three sites](docs/two-way.png)](docs/two-way.png)
+1. Choose **Find a place** and enter a city and country such as `Nairobi, Kenya`, `São Paulo, Brazil` or `Tokyo, Japan`. For an exact location, paste latitude and longitude, for example `-33.86785, 151.20732`.
+2. Select the result and choose **Add site here**. Name your site, choose a radio or enter custom settings, then set the antenna height and direction. Select **Add site** to calculate coverage.
+3. Switch between signal level, **Indoor and outdoor** and **Best server**. Click the map to inspect a receiver, the terrain profile and the link budget.
+4. Open **Study results** for predicted coverage areas. Save your project or export a map, CSV or GeoJSON.
 
-*The sites and results are simulated.* The demo uses LTE Band 40 at 2330 MHz, a 75 m grid, a 4 km calculation radius per site, a 23 dBm phone, 50 uplink resource blocks and a 6 dB uplink interference margin. These settings illustrate a wide uplink allocation. The [example tests](tests/coventry.test.cjs) reproduce the results.
+To see a finished network first, select **Explore the Coventry example**. You can reopen it at any time from the **Project** menu.
 
-## Plan your own network
+## From the world map to a single site
 
-- **Start with a place.** Search for a town, UK postcode district or coordinates. Select **Add site here**, choose a radio or enter your own settings, then set height, power and bearing.
-- **Compare options.** Add a second carrier, move a site, adjust downtilt or switch between a handset and an outdoor receiver. Compare signal, best serving sector and the highest generation with service.
-- **Follow the path.** Inspect line of sight and terrain. Automatic mode uses ITU-R P.1812-6 on supported inland Midlands paths up to 6 GHz, Longley-Rice for other supported paths up to 20 GHz, and a separate 3GPP urban model above 20 GHz.
-- **Count residents.** Estimate the population in the predicted service area using bundled UK, US and Canadian census data. These estimates describe where people live.
-- **Check the map against a drive test.** Import CSV readings in **Measurements** and inspect prediction errors. Try the [eight synthetic Coventry readings](dist/synthetic-coventry-measurements.csv) first.
-- **Take the work with you.** Save the editable project as an `.rfplan.json` file, export a PNG map or take served grid points into a GIS as CSV or GeoJSON.
+The offline map includes global terrain and an index of more than 33,000 cities and towns outside the UK, plus a separate UK place index. Coordinates let you plan beyond named places. The first web visit loads the bundled datasets and may take a moment.
 
-The study checks signal thresholds, the return link and cell range. Terrain detail varies by location. Verify local conditions, antenna settings and measurements before making a deployment decision. [Read the assumptions and limits](MODELS.md).
+| Available worldwide | How to use it |
+| --- | --- |
+| Terrain and radio paths | Start with the included NOAA elevation grid. Download more detailed terrain in **Geo Data** where available, or import your own survey grid. |
+| Network design | Mix GSM, UMTS, LTE and 5G NR carriers. Adjust sector bearings, beamwidth, downtilt, power and receiver type. |
+| Two-way service | Check signal strength, the return path from the phone and cell range. Estimate building entry loss in both directions. |
+| Field measurements | Import CSV readings and compare them with predictions. Export the differences for further analysis. |
+
+**Regional detail varies.** Global fallback terrain has about 3.7 km between latitude samples and can smooth over local ridges. A finer prediction grid cannot recover features missing from the source terrain. Detailed offline roads and mapped land cover focus on the UK. Optional online street detail is available through OpenFreeMap. Population estimates use bundled residential census data for the UK, US including Puerto Rico, and Canada.
+
+Automatic mode selects ITU-R P.1812-6 for supported inland Midlands paths up to 6 GHz, Longley-Rice for other supported paths through 20 GHz and a 3GPP urban model for higher supported frequencies. Check [model assumptions](MODELS.md) and [data sources](dist/geo-sources.txt) before using a prediction for a deployment. Verify it against local measurements.
+
+<details>
+<summary><strong>See the same network in the indoor and outdoor service view</strong></summary>
+
+![Predicted two-way service for the illustrative Coventry network](docs/two-way.png)
+
+Dark blue shows predicted indoor and outdoor service. Light blue indicates outdoor service only. The example uses three LTE Band 40 sites, a 75 m grid and a 4 km calculation radius per site. Try the [synthetic measurement CSV](dist/synthetic-coventry-measurements.csv) to see how comparisons work.
+
+</details>
 
 ## Run offline
 
-**Any desktop browser.** Download the [portable ZIP](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest), extract the entire folder and open `index.html`. The first web visit and the download include large map and terrain datasets.
+Download the [portable ZIP](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest), extract the entire folder and open `index.html`.
 
-**Ubuntu.** Download the [Debian package](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest). In the download directory, run the command below and open **Hyperion RF Planner** from Applications.
+On Ubuntu, download the [Debian package](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest). In the download directory, run the command below and open **Hyperion RF Planner** from Applications.
 
 ```sh
-sudo apt install ./hyperion-rf-planner_1.2.3_all.deb
+sudo apt install ./hyperion-rf-planner_1.2.4_all.deb
 ```
 
-**Local data.** The reference map opens offline. Calculations and project storage stay on your device. Save a project file before clearing browser data. Online street detail sends tile coordinates to OpenFreeMap, detailed terrain downloads request tiles from Mapterhorn and full Great Britain postcode lookups use Postcodes.io. Your project exports can include site locations, notes and imported measurements.
+The reference map opens offline. Calculations and project storage stay on your device. Save a project file before clearing browser data. Online street detail sends tile coordinates to OpenFreeMap, detailed terrain downloads request tiles from Mapterhorn and full Great Britain postcode lookups use Postcodes.io. Your project exports can include site locations, notes and imported measurements.
 
 ## Work with the code
 

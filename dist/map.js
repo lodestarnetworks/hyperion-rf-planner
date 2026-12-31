@@ -286,11 +286,6 @@
       const sites=this.project?.sites || [];
       let fitSites=sites.filter(s=>s.enabled);
       if (!fitSites.length) fitSites=sites;
-      if(!fitSites.length && this.project?.receiver){
-        const {lat,lon}=this.project.receiver;
-        this.focusLocation(lat,lon,12);
-        return;
-      }
       const [w,s,e,n]=worldExtent;
       let radius=this.project?.settings?.radiusKm;
       // Fit the service grid instead of zooming out to the full macro radius.

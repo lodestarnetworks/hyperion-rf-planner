@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f2f2f2"><meta name="description" content="Place a mast and map two-way coverage for 2G, 3G, 4G and 5G. Explore a three-site network in your browser with Hyperion RF Planner from Lodestar Networks.">
+<meta name="theme-color" content="#f2f2f2"><meta name="description" content="Plan 2G, 3G, 4G and 5G coverage worldwide. Place a site, explore terrain and compare indoor and outdoor service in your browser with Hyperion RF Planner from Lodestar Networks.">
 <title>Hyperion RF Planner</title><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="results.css"><link rel="stylesheet" href="sector-properties.css"><link rel="stylesheet" href="place-search.css"><link rel="stylesheet" href="mobile.css">
 </head><body>
 <svg width="0" height="0" aria-hidden="true" class="sprite"><defs>
@@ -93,8 +93,10 @@
   <div id="propertySplitter" class="splitter" role="separator" tabindex="0" aria-label="Property pane width" aria-orientation="vertical" aria-controls="propertyPane" title="Resize properties"></div>
   <section id="mapView" aria-label="Coverage map"><div id="maparea" class="maparea"><canvas id="mapCanvas" tabindex="0" aria-label="Coverage map. Drag to pan, use arrow keys to pan, plus or minus to zoom, and Enter to inspect the centre."></canvas>
     <section id="emptyProject" class="empty-project" aria-label="Start planning" hidden><strong><img src="mark.svg" width="25" height="25" alt="">Hyperion RF Planner</strong>
-      <p>Explore a three-site 4G network in Coventry or start your own coverage map.</p>
-      <div><button type="button" id="emptyExample" class="btn">Try the example</button><button type="button" id="emptyAddSite" class="btn">Place a site</button><button type="button" id="emptyOpenFile" class="btn">Open file…</button></div></section>
+      <p>Plan mobile coverage anywhere in the world. Search for a city or enter coordinates to get started.</p>
+      <div><button type="button" id="emptyFind" class="btn">Find a place</button><button type="button" id="emptyAddSite" class="btn">Place a site</button><button type="button" id="emptyOpenFile" class="btn">Open file…</button></div>
+      <button type="button" id="emptyExample">Explore the Coventry example</button>
+    </section>
     <div id="calculationState" class="calculation-state" hidden><label for="coverageProgress">Calculating coverage</label> <progress id="coverageProgress" max="100" value="0"></progress> <span id="coveragePercent">0%</span></div>
     <div id="terrainNotice" class="terrain-notice" hidden><span id="terrainNoticeText"></span><button type="button" id="terrainAction"></button></div>
     <button id="showOnlineStreets" class="online-streets-button" type="button" title="Load road and building detail from OpenFreeMap" hidden>Show street detail (online)</button><span id="streetMapNote" class="street-map-note" role="status" hidden></span><a id="regionalStreetCredit" class="street-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap contributors</a><div id="streetMapCredit" class="street-map-credit" hidden><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>, <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
