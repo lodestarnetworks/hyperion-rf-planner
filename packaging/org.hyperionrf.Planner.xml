@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-hyperion-rf-project">
+    <comment>Hyperion RF Planner project</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.rfplan.json" weight="90"/>
+    <icon name="org.hyperionrf.Planner"/>
+  </mime-type>
+</mime-info>

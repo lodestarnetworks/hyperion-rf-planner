@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Hyperion RF Planner
+Comment=Plan 2G, 3G, 4G and 5G coverage and estimate residents served
+Exec=hyperion-rf-planner %f
+Icon=org.hyperionrf.Planner
+StartupWMClass=org.hyperionrf.Planner
+StartupNotify=true
+Terminal=false
+Categories=Science;Geography;
+Keywords=RF;GSM;UMTS;LTE;5G;coverage;terrain;
+MimeType=application/x-hyperion-rf-project;
+Actions=NewStudy;
+
+[Desktop Action NewStudy]
+Name=New blank study
+Exec=hyperion-rf-planner --blank

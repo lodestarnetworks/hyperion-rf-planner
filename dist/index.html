@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f2f2"><meta name="description" content="Place a mast and map two-way coverage for 2G, 3G, 4G and 5G. Explore a three-site network in your browser with Hyperion RF Planner from Lodestar Networks.">
+<title>Hyperion RF Planner</title><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="results.css"><link rel="stylesheet" href="sector-properties.css"><link rel="stylesheet" href="place-search.css"><link rel="stylesheet" href="mobile.css">
+</head><body>
+<svg width="0" height="0" aria-hidden="true" class="sprite"><defs>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2Zm6-2v14m6-12v14"/></symbol>
+<symbol id="i-results" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15v-4m5 4V6m5 9v-6"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><path d="m7 21 4.7-15 5.2 15m-7.8-5h6m-5.1-4h3.8M6 5a8 8 0 0 0 0 9m12-9a8 8 0 0 1 0 9M8.5 7.5a4 4 0 0 0 0 4m7-4a4 4 0 0 1 0 4"/><circle cx="12" cy="5.5" r="1.1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h8m4 0h6M3 12h3m4 0h11M3 18h12m4 0h2M11 3v6m-5 0v6m9 0v6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+<symbol id="i-profile" viewBox="0 0 24 24"><path d="M3 20h18M3 16l6-7 3 4 4-9 5 12"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 16 11-11 4 4L8 20l-5 1Zm8-8 4 4"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><path d="M3 16h2l2-8 3 12 3-16 3 10h5"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><path d="M3 5h18v12H3zm6 16h6m-3-4v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5L20 6.5"/></symbol>
+<symbol id="i-project" viewBox="0 0 24 24"><path fill="#5484bc" stroke="#315d91" d="m3 5 9-3 8 5-8 4z"/><path fill="#67aa73" stroke="#377d49" d="m3 7 8 5v8l-8-5z"/><path fill="#e8b04d" stroke="#9d773a" d="m13 12 8-4v8l-8 4z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m-2 0h4"/><circle cx="12" cy="7" r=".8" fill="currentColor"/></symbol>
+<symbol id="i-geo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><ellipse cx="12" cy="12" rx="4.2" ry="8.8"/><path d="M3.5 9h17m-17 6h17"/></symbol>
+<symbol id="i-model" viewBox="0 0 24 24"><path d="M2 17h3l2-11 4 14 2-10 3 6h6"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><path d="M2 16h4l1-9h3l3 12 2-14h3l1 11h3"/></symbol>
+<symbol id="i-sector" viewBox="0 0 24 24"><circle cx="6" cy="17" r="1.7" fill="currentColor"/><path d="M6 11a6 6 0 0 1 6 6M6 7a10 10 0 0 1 10 10M6 3a14 14 0 0 1 14 14"/></symbol>
+<symbol id="i-sitegroup" viewBox="0 0 24 24"><circle cx="7" cy="12" r="2.8"/><circle cx="17" cy="5.5" r="2.4"/><circle cx="17" cy="18.5" r="2.4"/><path d="m9.5 10.5 5.5-3.6m-5.5 6.6 5.5 3.6"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><path d="M5 8V3h14v5m-14 9H3V9h18v8h-2"/><path fill="#fff" d="M6 14h12v7H6z"/><path d="M10 17h5M17 11h1"/></symbol>
+<symbol id="i-openfile" viewBox="0 0 24 24"><path stroke="#a77b2a" fill="#e5b452" d="M2.2 7.5h6.7l2 2h10v10.9H2.2z"/><path stroke="#ba913d" fill="#ffda66" d="M4.6 10.7h17.5l-2.8 9.7H2.2z"/><path stroke="#379143" stroke-width="2" d="M10 6.4c2.8-3.2 6-3.5 9-2.3m-.2-2.5.5 3.2-3 .9"/></symbol>
+<symbol id="i-savefile" viewBox="0 0 24 24"><path fill="#96abc0" stroke="#425c78" d="M3.5 2.8h13.7l3.2 3v15.4H3.5z"/><path fill="#f0f3f5" stroke="#566574" d="M7 3.1h9.3v5.4H7zM6.9 13h10.3v7.6H6.9z"/><path stroke="#58616d" d="M14.5 4v3m-5.3 8h5.6m-5.6 2.4h5.6"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path stroke="#2769aa" fill="#d5edff" d="m2.7 16.8 14-14 4.8 4.8-14 14z"/><path stroke="#2f70af" d="m15 5 2.3 2.2m-5.1.5 1.5 1.5m-4.3 1.4 2.3 2.2m-5.2.5L8 15"/></symbol>
+<symbol id="i-properties" viewBox="0 0 24 24"><path fill="#fff" stroke="#3668a0" d="M2.5 3h19v18h-19z"/><path fill="#b1cae4" stroke="none" d="M4 4.6h4.8v14.8H4z"/><path d="M11 7h7m-7 4h7m-7 4h7" stroke="#4c5661"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="1" fill="#f0f1f0"/><path fill="#c4dab9" d="M7.5 5.4h9v4.2h-9z"/><path d="M7.5 13h2m2 0h2m2 0h1m-9 3h2m2 0h2m2 0h1m-9 3h2m2 0h2m2 0h1"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path stroke="#2577c8" stroke-width="2.8" d="M7.2 7a5 5 0 0 1 5-4.4c2.9 0 4.9 1.6 4.9 4.4 0 4.3-5.2 4.6-5.2 8.7"/><circle cx="11.8" cy="20" r="1.4" fill="#2577c8" stroke="none"/></symbol>
+<symbol id="i-newsite" viewBox="0 0 24 24"><path d="m4 21 4.3-12 4.3 12m-6.8-4H11"/><circle cx="8.3" cy="7.2" r="1.7" fill="currentColor"/><path d="M4.6 5.2a5.3 5.3 0 0 0 0 5.3m7.4-5.3a5.3 5.3 0 0 1 0 5.3"/><path d="M17.7 12v8m-4-4h8" stroke="#277d3c" stroke-width="2.3"/></symbol>
+<symbol id="i-lens-plus" viewBox="0 0 24 24"><circle cx="9.9" cy="9.6" r="6.1" fill="#f4fbff" stroke="#4b6377"/><path d="m14.5 14.5 6 6" stroke-width="2.5"/><path d="M7 9.6h6m-3-3v6" stroke="#497aa9"/></symbol>
+<symbol id="i-lens-minus" viewBox="0 0 24 24"><circle cx="9.9" cy="9.6" r="6.1" fill="#f4fbff" stroke="#4b6377"/><path d="m14.5 14.5 6 6" stroke-width="2.5"/><path d="M7 9.6h6" stroke="#497aa9"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M3 3v18m4-18 12 9-12 9z" fill="#f2f2ee"/></symbol>
+<symbol id="i-file-png" viewBox="0 0 24 24"><path d="M3.5 2.4h10l4.6 4.7v14.4H3.5z" fill="#fff"/><path d="M13.5 2.4v4.7h4.6"/><path d="M6.5 11.1h15v8.4h-15z" fill="#fff"/><text x="14" y="17.2" fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="bold">PNG</text></symbol>
+<symbol id="i-file-csv" viewBox="0 0 24 24"><path d="M3.5 2.4h10l4.6 4.7v14.4H3.5z" fill="#fff"/><path d="M13.5 2.4v4.7h4.6"/><path d="M6.5 11.1h15v8.4h-15z" fill="#fff"/><text x="14" y="17.2" fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="bold">CSV</text></symbol>
+<symbol id="i-file-gis" viewBox="0 0 24 24"><path d="M3.5 2.4h10l4.6 4.7v14.4H3.5z" fill="#fff"/><path d="M13.5 2.4v4.7h4.6"/><path d="M6.5 11.1h15v8.4h-15z" fill="#fff"/><text x="14" y="17.2" fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="bold">GIS</text></symbol>
+<symbol id="i-desk-layers" viewBox="0 0 24 24"><path fill="#dae9c5" stroke="#51693f" d="m2 9 10-5 10 5-10 5z"/><path d="m2 13 10 5 10-5m-20 4 10 5 10-5" stroke="#415362"/></symbol></defs></svg>
+<div id="loadingAtlas" role="status">
+  <img src="mark.svg" alt="" width="52" height="52">
+  <strong>Hyperion RF Planner</strong>
+  <p>Loading the offline maps and radio models. The first visit can take a moment.</p>
+  <noscript>Enable JavaScript to open the planner.</noscript>
+</div>
+<header class="toolbar" aria-label="Planner toolbar" role="toolbar">
+<div class="menuwrap"><button type="button" id="projectBtn" class="tool" aria-label="Project" title="Project" aria-haspopup="true" aria-expanded="false" aria-controls="projectMenu"><svg aria-hidden="true"><use href="#i-openfile"/></svg><span class="dropmark" aria-hidden="true"></span></button><div id="projectMenu" class="menu" hidden></div></div>
+<button type="button" id="saveFile" class="tool" aria-label="Save project file" title="Save project file" ><svg aria-hidden="true"><use href="#i-savefile"/></svg></button>
+<span class="toolbar-sep" aria-hidden="true"></span>
+<select id="zoomSelect" class="toolbar-select" aria-label="Map zoom level" title="Map zoom level"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13" selected>13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option></select>
+<select id="basemapSelect" class="toolbar-select" aria-label="Base map" title="Online loads the visible area from OpenFreeMap. The offline map is available without a connection."><option value="online">Street detail (online)</option><option value="street" selected>Reference map (offline)</option><option value="auto">Streets (automatic)</option><option value="terrain">Terrain relief</option><option value="plain">Plain background</option></select>
+<button type="button" id="zoomIn" class="tool zoom-step" aria-label="Zoom in" title="Zoom in" ><svg aria-hidden="true"><use href="#i-lens-plus"/></svg></button>
+<button type="button" id="zoomOut" class="tool zoom-step" aria-label="Zoom out" title="Zoom out" ><svg aria-hidden="true"><use href="#i-lens-minus"/></svg></button>
+<button type="button" id="fitMap" class="tool" aria-label="Fit study to map" title="Fit study to map" ><svg aria-hidden="true"><use href="#i-fit"/></svg></button>
+<span class="toolbar-sep" aria-hidden="true"></span>
+<button type="button" id="ruler" class="tool" aria-label="Measure distance" title="Measure distance" aria-pressed="false"><svg aria-hidden="true"><use href="#i-ruler"/></svg></button>
+<div class="menuwrap"><button type="button" id="layerBtn" class="tool" aria-label="Map layers" title="Map layers" aria-haspopup="true" aria-controls="layerMenu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-desk-layers"/></svg></button><div id="layerMenu" class="layerbox menu" hidden><b>Map layers</b><label><input type="checkbox" data-layer="coverage" checked>Coverage prediction</label><label><input type="checkbox" data-layer="base" checked>Base map</label><label><input type="checkbox" data-layer="markers" checked>Sites</label><label>Opacity <input type="range" id="opacity" min="10" max="90" value="57"></label></div></div>
+<select id="viewSelect" class="toolbar-select" aria-label="Coverage view" title="Coverage view"></select>
+<button type="button" id="addSite" class="tool labeled-tool" aria-label="Add site" title="Add site" disabled><svg aria-hidden="true"><use href="#i-newsite"/></svg><span>Add site</span></button>
+<button type="button" id="toggleProperty" class="tool" aria-label="Show or hide properties" title="Show or hide properties" aria-pressed="false"><svg aria-hidden="true"><use href="#i-properties"/></svg></button>
+<button type="button" id="navResults" class="tool" aria-label="Study results" title="Study results" ><svg aria-hidden="true"><use href="#i-results"/></svg></button>
+<span class="toolbar-sep" aria-hidden="true"></span>
+<button type="button" id="exportPng" class="tool file-tool" aria-label="Export map as PNG" title="Export map as PNG" ><svg aria-hidden="true"><use href="#i-file-png"/></svg></button>
+<button type="button" id="exportCsv" class="tool file-tool" aria-label="Export coverage for all networks as CSV" title="Export coverage for all networks as CSV" ><svg aria-hidden="true"><use href="#i-file-csv"/></svg></button>
+<div class="menuwrap"><button type="button" id="exportBtn" class="tool" aria-label="Export" title="Export" aria-haspopup="true" aria-expanded="false" aria-controls="exportMenu"><svg aria-hidden="true"><use href="#i-file-gis"/></svg><span class="dropmark" aria-hidden="true"></span></button><div id="exportMenu" class="menu" hidden></div></div>
+<span class="toolbar-sep" aria-hidden="true"></span>
+<div class="coordinate-tools"><input id="coordinateSearch" type="text" role="combobox" aria-autocomplete="list" aria-controls="placeResults" aria-expanded="false" aria-label="Search worldwide places, UK postcodes, project sites or coordinates" title="Enter a city and country, a UK postcode or latitude, longitude" placeholder="Find a place" autocomplete="off" spellcheck="false"><button type="button" id="locate" class="tool" aria-label="Find location" title="Find location"><svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
+<span class="toolbar-sep" aria-hidden="true"></span>
+<button type="button" id="run" class="tool" aria-label="Calculate coverage" title="Calculate coverage" disabled><svg aria-hidden="true"><use href="#i-calc"/></svg><span class="sr-only">Calculate coverage</span></button>
+<button type="button" id="guide" class="tool" aria-label="Planner guide" title="Planner guide" ><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+</header>
+<nav class="pane-tabs" aria-label="Workspace panes"><button type="button" id="navTree" data-tab="tree">Project tree</button><button type="button" id="navProperties" data-tab="properties">Properties</button><button type="button" id="navMap" data-tab="map">Map</button></nav>
+<main id="deskShell" class="properties-hidden" data-pane="map">
+  <aside id="treePane" aria-label="Project tree"><div id="tree" role="tree" aria-label="Radio planning project"></div></aside>
+  <div id="treeSplitter" class="splitter" role="separator" tabindex="0" aria-label="Project tree width" aria-orientation="vertical" aria-controls="treePane" title="Resize project tree"></div>
+  <section id="propertyPane" aria-labelledby="propertyTitle">
+    <div class="property-heading"><h1 id="propertyTitle">Project Information</h1><button id="closeProperty" class="close-pane" type="button" aria-label="Close properties" title="Close properties">×</button></div>
+    <div class="property-scroll"><div id="propertyBody"></div>
+      <section id="receiverCard" hidden><fieldset><legend>Receiver inspection</legend><button id="receiverBtn" type="button">Set location</button><div id="inspection"></div></fieldset></section>
+    </div>
+  </section>
+  <div id="propertySplitter" class="splitter" role="separator" tabindex="0" aria-label="Property pane width" aria-orientation="vertical" aria-controls="propertyPane" title="Resize properties"></div>
+  <section id="mapView" aria-label="Coverage map"><div id="maparea" class="maparea"><canvas id="mapCanvas" tabindex="0" aria-label="Coverage map. Drag to pan, use arrow keys to pan, plus or minus to zoom, and Enter to inspect the centre."></canvas>
+    <section id="emptyProject" class="empty-project" aria-label="Start planning" hidden><strong><img src="mark.svg" width="25" height="25" alt="">Hyperion RF Planner</strong>
+      <p>Explore a three-site 4G network in Coventry or start your own coverage map.</p>
+      <div><button type="button" id="emptyExample" class="btn">Try the example</button><button type="button" id="emptyAddSite" class="btn">Place a site</button><button type="button" id="emptyOpenFile" class="btn">Open file…</button></div></section>
+    <div id="calculationState" class="calculation-state" hidden><label for="coverageProgress">Calculating coverage</label> <progress id="coverageProgress" max="100" value="0"></progress> <span id="coveragePercent">0%</span></div>
+    <div id="terrainNotice" class="terrain-notice" hidden><span id="terrainNoticeText"></span><button type="button" id="terrainAction"></button></div>
+    <button id="showOnlineStreets" class="online-streets-button" type="button" title="Load road and building detail from OpenFreeMap" hidden>Show street detail (online)</button><span id="streetMapNote" class="street-map-note" role="status" hidden></span><a id="regionalStreetCredit" class="street-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap contributors</a><div id="streetMapCredit" class="street-map-credit" hidden><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>, <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+    <div id="placePreview" class="place-preview" aria-label="Found location" hidden><div><strong></strong><small></small></div><button type="button" data-place>Add site here</button><button type="button" data-analyse>Point analysis</button><button type="button" data-dismiss-place aria-label="Close found location" title="Close">×</button></div>
+    <div id="mapLegend" class="maplegend" hidden></div><button id="cancelPlacement" class="placehint" type="button" hidden>Cancel placement</button>
+  </div></section>
+  <section id="resultsView" aria-labelledby="resultsHeading" hidden><header class="result-head"><h2 id="resultsHeading">Study results</h2><button type="button" id="closeResults" class="close-pane" aria-label="Close study results" title="Close study results">×</button></header><div id="results"></div></section>
+</main>
+<footer class="statusbar" role="contentinfo"><span class="status-project" id="projectName">Untitled LTE study</span><span id="mapCoords" class="status-coords">WGS 84</span><span id="mapElevation" class="status-elevation"></span><span class="status-sites">Sites <span id="siteCount">0</span></span><span class="status-message" id="mapStatus" role="status">Opening project</span><span id="runState" aria-live="polite"></span><span id="saveState" class="status-save"><span>Saved on this device</span></span></footer>
+<div id="placeResults" role="listbox" aria-label="Matching locations" hidden></div><span id="placeSearchMessage" class="place-sr-only" role="status"></span>
+<div id="mapContext" class="menu" hidden></div>
+<dialog id="dialog"><form id="dialogForm"><div class="dialoghead"><h2 id="dialogTitle"></h2><button type="button" id="dialogClose" class="close-pane" aria-label="Close">×</button></div><div id="dialogBody"></div><div id="formError" aria-live="polite"></div><div id="dialogFoot"></div></form></dialog>
+<input id="fileInput" type="file" hidden><div id="toast" role="status" hidden></div>
+<script src="geo.js" data-study-engine></script>
+<script src="national-terrain.js" data-study-engine></script>
+<script src="world-terrain.js" data-study-engine></script>
+<script src="landcover.js" data-study-engine></script>
+<script src="national-cover.js" data-study-engine></script>
+<script src="clutter.js" data-study-engine></script>
+<script src="receiver-map.js" data-study-engine></script>
+<script src="propagation-climate.js" data-study-engine></script>
+<script src="p1812.js" data-study-engine></script>
+<script src="itm.js" data-study-engine></script>
+<script src="model.js" data-study-engine></script>
+<script src="measurements.js" data-study-engine></script>
+<script src="import-terrain.js" data-study-engine></script>
+<script src="results.js"></script>
+<script src="population.js" data-study-engine></script>
+<script src="population-uk.js" data-study-engine></script>
+<script src="population-us.js" data-study-engine></script>
+<script src="population-ca.js" data-study-engine></script>
+<script src="study.js" data-study-engine></script>
+<script src="study-jobs.js" data-study-engine></script>
+<script src="uk-map-data.js"></script>
+<script src="world-places-data.js"></script>
+<script src="uk-places.js"></script>
+<script src="tile-decoder.js"></script>
+<script src="street-cache.js"></script>
+<script src="street-tiles.js"></script>
+<script src="uk-reference-data.js"></script>
+<script src="uk-reference.js"></script>
+<script src="road-geometry.js"></script>
+<script src="uk-road-data.js"></script>
+<script src="world-map-data.js"></script>
+<script src="map.js"></script>
+<script src="projects.js"></script>
+<script src="splitters.js"></script>
+<script src="equipment-data.js"></script>
+<script src="equipment.js"></script>
+<script src="equipment-links.js"></script>
+<script src="sector-properties.js"></script>
+<script src="desktop.js"></script>
+<script src="coverage-cache.js"></script>
+<script src="world-terrain-download.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,25 @@
+.place-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#placeResults{position:fixed;z-index:35;max-height:min(43vh,352px);overflow:auto;border:1px solid #8096aa;background:white;box-shadow:0 3px 10px #122b4426;padding:2px;font:12px/1.35 Tahoma,Arial,sans-serif;color:#1d3444}
+#placeResults[hidden],.place-preview[hidden],.place-preview button[hidden]{display:none}
+#placeResults [role=option]{padding:5px 8px;cursor:pointer}
+#placeResults [role=option]:hover,#placeResults [aria-selected=true]{background:#dceafa}
+#placeResults strong,.place-preview strong{font-weight:600;display:block}
+#placeResults small,.place-preview small{display:block;color:#52636e;font-size:11px}
+.place-no-match{padding:7px;font-size:12px;color:#455661}
+.place-preview{position:absolute;left:8px;top:8px;z-index:2;display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 16px);padding:6px 8px;border:1px solid #8397ac;background:#fffffff7;box-shadow:0 1px 4px #0002;color:#213748;font:12px/1.35 Tahoma,Arial,sans-serif}
+.place-preview div{padding-right:6px}
+.place-preview button{padding:4px 7px;min-height:26px;border:1px solid #8da2b6;color:#244566;background:#f6f9fc;cursor:pointer}
+.place-preview [data-place]{background:#e2eefb;border-color:#6689ad}
+.place-preview [data-dismiss-place]{color:#51616b;font-size:16px;line-height:1;padding:2px 5px;min-height:23px;background:transparent;border-color:transparent}
+.maparea:has(#cancelPlacement:not([hidden])) .place-preview{top:43px}
+.maparea:has(.place-preview:not([hidden])) .terrain-notice{top:auto;bottom:50px}
+.maparea:has(#cancelPlacement:not([hidden])) #mapCanvas{cursor:crosshair}
+@media(max-width:510px){.place-preview{gap:4px}.place-preview div{flex-basis:100%}.place-preview [data-dismiss-place]{position:absolute;right:4px;top:3px}.place-preview strong{padding-right:16px}}
+.street-map-note,.street-map-credit{position:absolute;z-index:1;max-width:calc(100% - 4px);padding:2px 5px;color:#4a5c52;background:#f6f8f0ef;font:10px/1.3 Arial,sans-serif}
+.street-map-credit{bottom:16px;left:0}.street-map-credit a{color:#325b73}
+.street-map-note{left:0;bottom:33px}
+.maparea:has(.maplegend:not([hidden])) .street-map-credit{bottom:0}
+.maparea:has(.maplegend:not([hidden])) .street-map-note{bottom:auto;top:38px}
+
+.online-streets-button{position:absolute;bottom:42px;right:5px;z-index:1;border:1px solid #94a39a;border-radius:3px;padding:3px 6px;background:#fafcf6f2;color:#264e68;font:11px/1.3 Arial,sans-serif;cursor:pointer}
+.online-streets-button:hover{background:white;border-color:#5d7d8b}

@@ -1,0 +1,9 @@
+lat,lon,rsrp_dbm,label,site_id
+52.4080,-1.5108,-87,Synthetic Broadgate,
+52.4171,-1.5175,-82,Synthetic north,tx-01
+52.4253,-1.5041,-95,Synthetic Foleshill,
+52.4135,-1.4888,-86,Synthetic east,tx-02
+52.4058,-1.4777,-90,Synthetic Stoke,tx-02
+52.4001,-1.5136,-92,Synthetic station,
+52.3947,-1.5451,-99,Synthetic Earlsdon,tx-03
+52.3977,-1.4997,-101,Synthetic south,

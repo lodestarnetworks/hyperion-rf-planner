@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hyperion RF Planner">
+  <rect width="64" height="64" rx="12" fill="#16394a"/>
+  <g fill="none" stroke="#f0f6f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 25 21 52m11-27 11 27m-18-9h14m-16 5 13-11m5 11L28 37"/>
+    <path d="M23 18a12 12 0 0 0 0 16m18-16a12 12 0 0 1 0 16M17 12a20 20 0 0 0 0 28m30-28a20 20 0 0 1 0 28" stroke="#80d2d0"/>
+  </g>
+  <circle cx="32" cy="25" r="3" fill="#f0f6f5"/>
+</svg>

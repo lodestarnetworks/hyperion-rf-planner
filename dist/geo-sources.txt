@@ -1,0 +1,171 @@
+Distribution note
+The tool paths and build manifests below identify the original processing steps. This edition includes the resulting data layers and their credits. It omits the original atlas generation scripts and manifests.
+
+Global terrain
+NOAA Global Land One-kilometer Base Elevation (GLOBE) v1.0 supplies the worldwide fallback. GLOBE Task Team and others, 1999, NOAA National Geophysical Data Center, Boulder. The unrestricted source tiles a10g through p10g are cell-registered 30 arc-second WGS 84 rasters. The planner averages each group of 4 by 4 cells to a two arc-minute grid, rounds elevation to metres, and interpolates between cell centres. It maps the ocean code to 0 m and preserves below-sea-level land elevations. The compact terrain represents broad relief and smooths narrow ridges and valleys. The build script tools/atlas/build_world_terrain.py checks every source tile against globe-dem-sha256.json.
+https://www.ngdc.noaa.gov/mgg/topo/globe.html
+https://www.ngdc.noaa.gov/mgg/topo/report/s3/s3B.html
+https://www.ngdc.noaa.gov/mgg/topo/report/s4/s4.html
+
+Offline map and terrain
+
+Contains OS data © Crown copyright and database right 2026.
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+The detailed street map covers longitude −1.67 to −1.24 and latitude 52.39 to 52.65, including Nuneaton, Bedworth, Atherstone, Hinckley and northern Coventry. OS VectorMap District supplies the mapped roads, railways, water, woods, larger buildings and settlement labels. The urban tint is derived from the density of mapped buildings. Features have been clipped and simplified for display. The local bare-earth terrain excludes buildings and vegetation.
+
+VectorMap District, November 2026 archive, SP and SK tiles
+https://www.ordnancesurvey.co.uk/products/os-vectormap-district
+https://api.os.uk/downloads/v1/products/VectorMapDistrict/downloads
+
+OS Terrain 50, May 2026 archive, 50 metre bare-earth digital terrain model
+https://www.ordnancesurvey.co.uk/products/os-terrain-50
+https://api.os.uk/downloads/v1/products/Terrain50/downloads
+https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-terrain-50/os-terrain-50-overview
+
+Heights are metres above Ordnance Datum Newlyn. British National Grid positions were transformed using OSTN15. The original 50 m grid was bilinearly resampled to a 589 by 581 WGS 84 grid with approximately 50 m spacing. The embedded grid stores decimetres; the app uses bilinear interpolation between posts. Contours are cartographic 20 m intervals derived from the source grid. Regional elevations extend beyond the street map to longitude −2.045 to −0.925 and latitude 52.19 to 52.855, approximately 76 by 74 km. The regional grid has 762 by 743 posts at approximately 100 m spacing, sampled from the same 50 m source using bilinear interpolation. The finer 589 by 581 OS grid provides the local OS fallback beneath the LiDAR elevation layer. Beyond the regional OS bounds the planner samples the national Copernicus surface grid.
+
+OSTN15 grid
+https://cdn.proj.org/uk_os_OSTN15_NTv2_OSGBtoETRS.tif
+
+Environment Agency LiDAR Composite Digital Terrain Model (2022), 2 m source
+Contains Environment Agency information © Environment Agency copyright and/or database right 2022. All rights reserved. Available under the Open Government Licence v3.0.
+https://www.data.gov.uk/dataset/e529ca2f-b4ce-403e-8cef-ab821061c4f3/lidar-composite-dtm-2022-2m
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-2m/wcs?request=GetCapabilities&service=WCS&version=2.0.1
+
+Terrain source order: a project-specific terrain grid, where selected, takes precedence throughout the project. Within the detailed map the bundled Environment Agency LiDAR DTM takes precedence over OS Terrain 50. The EA elevation coverage was requested in British National Grid at 20 m spacing. OSTN15 transforms and bilinear resampling place the data on WGS 84 posts about 20 m apart. The app stores ground heights in decimetres above Ordnance Datum Newlyn, with bilinear interpolation at the sampled coordinates. The height grid is bare earth. The 2 m dataset is the source resolution, and the portable grid is sampled every 20 m. The finer model continues about 500 m beyond the detailed map and blends into the regional OS grid across that strip. Missing LiDAR posts use the OS elevation source. The national Copernicus surface supplies elevations beyond the regional OS grid. These lookups work offline.
+
+National surface elevation (offline)
+produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+https://copernicus-dem-90m.s3.amazonaws.com/readme.html
+https://copernicus-dem-90m.s3.amazonaws.com/tileList.txt
+
+The national grid covers the UK, Northern Ireland, the surrounding islands and adjoining waters, between 49° and 62°N and 15°W and 2°E. Its final southern and eastern posts lie one grid step inside the bounds. A point outside the grid yields no national elevation. It is a digital surface model in metres above EGM2008. Trees, roofs and other elevated features can affect the sampled surface. Local LiDAR and OS elevations use bare earth in metres above Ordnance Datum Newlyn. Profiles crossing the local-to-national boundary can reflect differences in surface type and vertical datum. The coarser surface can miss narrow ridges and obstructions.
+
+Data was sampled from 103 original Copernicus GLO-90 Cloud Optimized GeoTIFFs. The source has a nominal 90 m spacing. Portable posts are 6 arcseconds apart north–south (about 185 m) and 9 arcseconds east–west (about 130–183 m across the grid). Point-registered WGS 84 coordinates retain their native alignment. Fractional source columns are interpolated and elevations rounded to the nearest metre, then bilinearly interpolated at path coordinates. Catalogued tiles must be available and pass the recorded SHA-256. The source catalog designates 118 entirely ocean tile positions without TIFFs, which use 0 m. An unavailable tile aborts the build. Missing source samples propagate as unknown elevation. The rebuild script and checksums are in tools/atlas/build_national.py and uk-dem-manifest.json.
+
+Regional terminal land cover
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221
+Source and usage: https://esa-worldcover.org/en/data-access
+Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+The N51W003 map tile (SHA-256 fb3e4cde8caee3c6ad61e9b8fb818efbc463320f28ede017745052305e253fdd) was clipped to the regional elevation extent and resampled by modal source class onto 2,532 × 2,468 cells, about 30 m across. Built-up and tree-cover classes are retained individually. Other mapped classes are treated as open for this calculation. Buildings, canopy heights and recent land-use changes are not individually mapped. The source package contains the rebuild script in tools/atlas/build_landcover.py.
+
+National terminal land cover (offline)
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Licensed under CC BY 4.0.
+https://esa-worldcover.org/en/data-access
+https://doi.org/10.5281/zenodo.7254221
+https://creativecommons.org/licenses/by/4.0/
+
+The national layer uses the published 2250 × 2250 categorical overview of each of 19 WorldCover 2021 v200 three-degree tiles. Each portable cell takes the nearest overview class at its centre, with 6 arcseconds of latitude and 9 arcseconds of longitude per cell. Built-up and tree-cover labels retain their distinct classes. Permanent water, grass, bare ground and other reported classes use the open class. Unmapped source cells and tiles retain an unknown category. The finer regional layer takes priority. National cells indicate broad land-cover types and cannot resolve individual buildings, streets or shelter belts. The source package contains tools/atlas/build_national_cover.py and the ETags and SHA-256 of the sampled overviews in uk-worldcover-manifest.json.
+
+P.1812-6 inland propagation assumptions
+
+The public edition assumes a median refractivity lapse rate of 40 N-units/km and sea-level surface refractivity of 320 N-units for the supported inland area. These are fixed planning inputs. A result made with measured or map-derived atmospheric conditions can differ. The P.1812-6 solver and supporting geographic footprint remain available offline.
+https://www.itu.int/rec/R-REC-P.1812-6-202109-S/en
+
+The supported inland (A2) polygon follows great-circle segments between these WGS 84 (longitude, latitude) vertices, also clipped to the regional elevation bounds: (−2.045,52.360), (−1.670,52.190), (−0.925,52.190), (−0.925,52.690), (−1.400,52.855), (−2.045,52.855). The convex spherical polygon contains the great-circle route between accepted terminals. No sea paths cross this footprint. The October 2026 OS Boundary-Line GB mean high-water polyline (code 0071) defines the shoreline for this check, including tidal estuaries up to the normal tidal limit. Sampling the polygon's geodesic edges at less than 560 m, transforming by OSTN15 and calculating minimum distance to every candidate shore feature in EPSG:27700 gives 51.208 km. The complete untrimmed elevation rectangle comes within 36.742 km of tidal water. The detailed Midlands map lies within the supported polygon. Paths with an endpoint outside the verified region return no P.1812-6 prediction.
+https://docs.os.uk/os-downloads/products/areas-and-zones-portfolio/boundary-line/boundary-line-product-information/the-coastline-and-associated-items
+https://api.os.uk/downloads/v1/products/BoundaryLine/downloads
+OS Boundary-Line October 2026 high_water_polyline.shp SHA-256: 4f84dce1eace73bcb2e86baa723839386513010c40ef9ca182262b3e0488fb5a
+The source package includes tools/atlas/verify_propagation_climate.py to check shoreline distances. Contains OS data © Crown copyright and database right 2026.
+
+
+Worldwide location search
+The offline city index derives from the GeoNames cities15000, countryInfo and admin1CodesASCII extracts. Place coordinates and population come from GeoNames. The planner rounds coordinates, retains selected alternate spellings, indexes regions and countries and uses the more detailed UK gazetteer for GB records. City markers locate the named settlement. Derived from GeoNames, CC BY 4.0.
+https://www.geonames.org/export/
+https://download.geonames.org/export/dump/
+https://creativecommons.org/licenses/by/4.0/
+
+UK location search and reference map
+The offline gazetteer uses GeoNames GB populated-place and island records, including alternative names, and GeoNames UK postal districts. The district marker averages distinct recorded locality coordinates for navigation. It has district-level accuracy. Derived from GeoNames, CC BY 4.0.
+https://www.geonames.org/
+https://download.geonames.org/export/dump/
+https://download.geonames.org/export/zip/
+https://creativecommons.org/licenses/by/4.0/
+
+Generalised coasts, water, urban areas and major roads are adapted from Natural Earth 1:10m, public domain. This supplies the national overview. At street-planning zooms, separate bundled road layers show local streets.
+https://www.naturalearthdata.com/
+
+Automatic and online street detail use OpenFreeMap, © OpenMapTiles and © OpenStreetMap contributors (ODbL). When fetching current street detail, tile coordinates for the displayed map area are sent to tiles.openfreemap.org. The explicit offline basemap uses bundled and locally cached data. The decoder licences are included in tile-decoder.js.
+https://openfreemap.org/
+https://openmaptiles.org/
+https://www.openstreetmap.org/copyright
+
+Choosing a full Great Britain postcode lookup sends the postcode to postcodes.io. Postcode positions represent postcode centroids. Contains Ordnance Survey data © Crown copyright and database right 2025. Contains Royal Mail data © Royal Mail copyright and database right 2025. Contains National Statistics data © Crown copyright and database right 2025. Contains NRS data © Crown copyright and database right 2025. Northern Ireland searches use the offline GeoNames postcode district and place records. The planner also accepts direct coordinates.
+https://postcodes.io/docs/postcode/lookup/
+https://postcodes.io/docs/licences/
+
+Detailed Midlands receiver environment, approximately 10 m
+Contains OS data © Crown copyright and database right 2026, OS OpenMap Local SP and SK, October 2026 shapefiles, under the Open Government Licence v3.0. Environment Agency © copyright and/or database right 2022, LiDAR Composite First Return Digital Surface Model and Digital Terrain Model, 2 m source products sampled from WCS at 10 m, under the Open Government Licence v3.0. Also contains modified ESA WorldCover project 2021 v200 data under CC BY 4.0 as credited above.
+https://osdatahub.os.uk/downloads/open/OpenMapLocal
+https://environment.data.gov.uk/dataset/54167602-36c8-4b2b-80ec-ebb6267b6b1e
+https://www.data.gov.uk/dataset/e529ca2f-b4ce-403e-8cef-ab821061c4f3/lidar-composite-dtm-2022-2m
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+Over 2,916 × 2,892 cells between 52.390–52.650° N and 1.670–1.240° W, OS building footprints are built-up, mapped water or estimated road openings are open, and mapped woodland is tree cover. Beyond these features, WorldCover built-up and tree classes require first-return surface height more than 1.5 m above surveyed ground, or a missing LiDAR height. Remaining cells are open. The fixed 1.5 m criterion classifies ground-level receiver surroundings. It is independent of the user’s configured antenna height. Road openings are approximations from OS centrelines at 5 m, widened for major and collapsed dual carriageways. Source dates, resolution, canopy and centreline generalisation limit the interpretation of individual gardens and streets. Surface height informs class selection only. Build tools/atlas/build_local_clutter.py from the open geodata without any reference propagation map. Class raster SHA-256 f07a6958be8d3e6af35c061b78e6aa8b0742bcaf944971538790cc91b1f56826.
+
+
+Bundled UK regional reference vectors
+Regional roads, railways, canals, rivers, woodland, parks, settlements, industrial areas and water polygons are derived from Protomaps' 2 December 2026 daily planet build, using regional-scale level 9. The application contains a filtered vector tile extract and renders it on the same geographic projection as the radio layers. The reference map uses this layer automatically from display zoom 8. The local OS street atlas is used where the entire closer view lies within its coverage.
+Data © OpenStreetMap contributors (ODbL). Also includes Natural Earth (public domain). Basemap processing by Protomaps. This derived vector dataset is distributed under the Open Database License 1.0. Its filtered tiles are included in dist/uk-reference-data.js and the build is reproducible with tools/atlas/build_uk_reference.py.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://protomaps.com/
+https://build.protomaps.com/20261202.pmtiles
+
+Northern Ireland public road centrelines for the offline street map
+Contains Department for Infrastructure (Northern Ireland) information licensed under the Open Government Licence v3.0. The DfI Highway Network supplied 49,436 current adopted vehicle road sections from 71,798 records at extraction on 4 December 2026. Footways, car parks and expired sections were excluded. Local street names come from the road authority. The planner simplifies and tiles the geometry for display.
+https://www.data.gov.uk/dataset/411c9fc1-1192-4efe-8456-44eafc362387/highway-network1
+https://mappingportal.infrastructure-ni.gov.uk/fieldwork/rest/services/DBO_WFS_HIGHWAY_NETWORK/MapServer/1
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+Great Britain public road centrelines for the offline street map
+Contains Ordnance Survey data © Crown copyright and database right 2026. OS Open Roads, October 2026, supplies names, road classes and link geometry. The planner simplifies and tiles the geometry for display; road centrelines are not surveyed positions of building entrances or mast coordinates.
+https://www.ordnancesurvey.co.uk/products/os-open-roads
+https://api.os.uk/downloads/v1/products/OpenRoads/downloads
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+For distribution rights and third-party source credits, see third-party-notices.txt and the licenses directory.
+
+World reference map
+Natural Earth 1:50m Admin 0 Countries, Lakes and Rivers + Lake Centerlines supply the worldwide country outlines, country labels, lakes and rivers in the offline reference map. The project simplifies and rounds the geometry. These cartographic layers are in the public domain. The pinned-source build is tools/atlas/build_world_map.py.
+https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/
+https://www.naturalearthdata.com/downloads/50m-physical-vectors/
+https://www.naturalearthdata.com/about/terms-of-use/
+
+Optional detailed terrain downloads
+The planner resamples Mapterhorn Terrarium-encoded tiles to a rounded-metre WGS 84 study grid. The project file stores the grid and a source attribution link. Mapterhorn combines open national, regional and worldwide elevation datasets. Source coverage, original resolution and vertical reference vary. Downloaded data remains subject to the terms of its contributing sources. See licenses/Mapterhorn-sources.txt for the source credits snapshot.
+https://mapterhorn.com/attribution/
+https://mapterhorn.com/data-access/
+
+Census population (people covered)
+The planner estimates how many residents live inside a coverage area from census counts bundled with it. It adds the residents of each census point or grid cell that falls in a covered study cell. Census counts are usual residents where they live, not daytime, workplace or visitor populations. The figures are estimates. Each small area's residents sit at one point or are spread evenly over a 30 arc-second cell (about 0.9 km north–south), so a coverage edge that cuts through an area can add or drop that area's residents. No estimate is shown outside the United Kingdom, the United States, Puerto Rico and Canada. The build script is tools/atlas/build_population.py.
+
+United Kingdom (population-uk.js), 66,941,199 residents
+England and Wales: Census 2021 usual residents (Nomis table TS001) of 188,880 output areas at the ONS 2021 output area population-weighted centroids, 59,597,747 residents. Source: Office for National Statistics, licensed under the Open Government Licence v3.0.
+https://www.nomisweb.co.uk/output/census/2021/census2021-ts001.zip
+https://geoportal.statistics.gov.uk/api/download/v1/items/c66f0f0126174450b931cb179c4dfc17/csv?layers=0&spatialRefId=4326
+Scotland: Scotland's Census 2022 usual residents of 46,363 output areas at the National Records of Scotland 2022 output area population-weighted centroids, converted from British National Grid, 5,440,284 residents. © Crown copyright, National Records of Scotland, Open Government Licence v3.0.
+https://www.nrscotland.gov.uk/media/owpknvgk/outputarea2022_usualresidentpopulation.csv
+https://www.nrscotland.gov.uk/media/gm4dvdsv/output-area-2022-pwc.zip
+Northern Ireland: Census 2021 usual residents of 3,780 data zones at the NISRA data zone population-weighted centroids, converted from the Irish Grid, 1,903,168 residents. © Crown copyright, Northern Ireland Statistics and Research Agency, Open Government Licence v3.0.
+https://build.nisra.gov.uk/en/custom/table.csv?d=PEOPLE&v=DZ21
+https://www.nisra.gov.uk/system/files/statistics/geography-census-2021-population-weighted-centroids-csv.zip
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+United States (population-us.js), 334,735,155 residents
+U.S. Census Bureau, 2020 Census Redistricting Data (Public Law 94-171) Summary File. The total population (POP100) of every populated block in the 50 states, the District of Columbia and Puerto Rico sits at the block's internal point (INTPTLAT, INTPTLON) and is summed into 30 arc-second cells. Census Bureau data are in the public domain; their use here does not imply endorsement by the Census Bureau.
+https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/
+
+Canada (population-ca.js), 36,991,981 residents
+Statistics Canada, 2021 Census of Population, table 98-10-0015-01 (population and dwelling counts), has usable population counts for 57,758 of its 57,936 dissemination areas, totalling 36,991,981. The table does not give block counts, so each area's population is shared equally among the representative points of its 2021 dissemination blocks that have land area, then summed into 30 arc-second cells. Largest-remainder rounding preserves the national total. In a large rural dissemination area people are therefore spread over all of its blocks rather than placed where they live. The dissemination block points come from the 2021 cartographic boundary file service.
+Adapted from Statistics Canada, 2021 Census of Population, table 98-10-0015-01, and 2021 Census dissemination block cartographic boundary file, 2021. This does not constitute an endorsement by Statistics Canada of this product.
+https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810001501
+https://www150.statcan.gc.ca/n1/tbl/csv/98100015-eng.zip
+https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/13
+https://www.statcan.gc.ca/en/reference/licence

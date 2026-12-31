@@ -1,0 +1,13 @@
+dist/uk-roads/*.js linguist-generated=true -diff
+dist/*-data.js linguist-generated=true -diff
+dist/geo.js linguist-generated=true -diff
+dist/landcover.js linguist-generated=true -diff
+dist/national-*.js linguist-generated=true -diff
+dist/world-terrain.js linguist-generated=true -diff
+dist/population-*.js linguist-generated=true -diff
+dist/itm.js linguist-generated=true -diff
+dist/p1812.js linguist-generated=true -diff
+dist/tile-decoder.js linguist-generated=true -diff
+# Preserve the original formatting of third-party terms.
+dist/fonts/*.txt -whitespace
+dist/licenses/*.txt -whitespace

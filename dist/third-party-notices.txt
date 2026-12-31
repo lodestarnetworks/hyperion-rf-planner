@@ -1,0 +1,105 @@
+Hyperion RF Planner
+Licences and credits
+
+Original application software
+Copyright (c) 2026 Hyperion RF Planner contributors. The original web, desktop and Android application code is available under the MIT licence. The full grant and warranty disclaimer are in licenses/Hyperion-RF-Planner-MIT.txt. The components and datasets below carry their own terms. User projects, imported terrain, measurements and exports can contain additional data supplied by their authors.
+
+UK open mapping and elevation
+Contains OS data © Crown copyright and database right 2026.
+Contains public sector information licensed under the Open Government Licence v3.0.
+Contains Department for Infrastructure (Northern Ireland) information licensed under the Open Government Licence v3.0.
+Contains Environment Agency information © Environment Agency copyright and/or database right 2022. All rights reserved.
+
+Ordnance Survey Open Roads and the Department for Infrastructure Highway Network supply the nationwide street lines and local road names. The app simplifies, clips and tiles them in uk-roads/. Ordnance Survey VectorMap District supplies the Midlands street atlas. OS Terrain 50 and Environment Agency LiDAR supply the local and regional elevation grids. OS OpenMap Local, Environment Agency surface heights and WorldCover supply the local receiver classes. OS Boundary-Line supplied shoreline positions for the inland footprint check. The OSTN15 transformation was used when converting British National Grid coordinates. Geographic processing, source dates, original download links and layer extents are in geo-sources.txt.
+https://www.ordnancesurvey.co.uk/products/os-open-roads
+https://www.data.gov.uk/dataset/411c9fc1-1192-4efe-8456-44eafc362387/highway-network1
+https://www.data.gov.uk/dataset/e529ca2f-b4ce-403e-8cef-ab821061c4f3/lidar-composite-dtm-2022-2m
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Offline terms are in licenses/Open-Government-Licence-3.0.txt.
+
+Worldwide elevation
+GLOBE Task Team and others, 1999. Global Land One-kilometer Base Elevation (GLOBE) Digital Elevation Model, Version 1.0. NOAA National Geophysical Data Center, Boulder, Colorado. The original globally unrestricted tiles may be redistributed. The planner averages their terrain heights and maps ocean cells to sea level. See geo-sources.txt for grid registration and spacing.
+https://www.ngdc.noaa.gov/mgg/topo/report/s3/s3A.html
+https://www.ngdc.noaa.gov/mgg/topo/report/s3/s3B.html
+https://www.ngdc.noaa.gov/mgg/topo/report/
+
+National elevation
+National terrain in national-terrain.js is resampled from the Copernicus GLO-90 digital surface model. The national surface uses the separate Copernicus WorldDEM™-90 licence, which grants free worldwide rights of use, adaptation and distribution. Distribution of this surface, including adapted copies, is subject to the obligations in Article 6 of that licence. Redistributors must pass on the required source and liability notices and those obligations to subsequent users.
+
+produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.
+
+https://doi.org/10.5270/ESA-c5d3d65
+https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf
+Offline terms are in licenses/Copernicus-WorldDEM-90.txt.
+
+National and regional land cover
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. Regional and national class grids were clipped, resampled, recoded and combined as described in geo-sources.txt. WorldCover is licensed under Creative Commons Attribution 4.0 International.
+https://doi.org/10.5281/zenodo.7254221
+https://esa-worldcover.org/en/data-access
+https://creativecommons.org/licenses/by/4.0/
+Offline terms are in licenses/CC-BY-4.0.txt.
+
+Places and general geography
+GeoNames supplied populated place names, islands, alternate names, administrative areas and postcode districts under Creative Commons Attribution 4.0 International. The worldwide city index in world-places-data.js adapts the GeoNames cities15000 extract. It rounds coordinates, groups regions with countries and filters alternate names. The offline index in uk-map-data.js filters entries and averages locality coordinates to produce district search positions. The national overview uses clipped and simplified public domain Natural Earth data at 1:10 million scale.
+https://www.geonames.org/
+https://download.geonames.org/export/dump/
+https://download.geonames.org/export/zip/readme.txt
+https://creativecommons.org/licenses/by/4.0/
+https://www.naturalearthdata.com/about/terms-of-use/
+
+Census population
+Contains public sector information licensed under the Open Government Licence v3.0: Office for National Statistics Census 2021 and 2021 output area population-weighted centroids; © Crown copyright, National Records of Scotland, Scotland's Census 2022; © Crown copyright, Northern Ireland Statistics and Research Agency, Census 2021. The U.S. Census Bureau 2020 Census Redistricting Data (P.L. 94-171) are in the public domain and their use does not imply endorsement by the Census Bureau. Adapted from Statistics Canada, 2021 Census of Population, table 98-10-0015-01, and 2021 Census dissemination block cartographic boundary file, 2021. This does not constitute an endorsement by Statistics Canada of this product. Statistics Canada information is used under the Statistics Canada Open Licence. The planner sums these counts into the bundles population-uk.js, population-us.js and population-ca.js as described in geo-sources.txt.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+https://www.census.gov/data/developers/about/terms-of-service.html
+https://www.statcan.gc.ca/en/reference/licence
+Offline OGL terms are in licenses/Open-Government-Licence-3.0.txt.
+
+Offline regional vector map and online street detail
+© OpenStreetMap contributors. The filtered regional database in uk-reference-data.js derives from the Protomaps daily build of 2 December 2026 and is distributed under the Open Database License 1.0. Protomaps also uses Natural Earth data. The complete regional extract is present in the distribution in machine-readable form. ODbL terms, including attribution and share-alike for derivative databases, travel with the extract. Other independently sourced layers and application code have the terms described in this notice.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://docs.protomaps.com/basemaps/downloads
+Offline terms are in licenses/ODbL-1.0.txt.
+
+The optional online street layer uses OpenFreeMap vector tiles. If enabled, the app requests map tile coordinates from that service and can store tiles locally. Street detail credits are OpenFreeMap, © OpenMapTiles and © OpenStreetMap contributors. Schema design credits belong to MapTiler.com and OpenMapTiles contributors under CC BY 4.0.
+https://openfreemap.org/
+https://openmaptiles.org/
+https://github.com/openmaptiles/openmaptiles/blob/master/LICENSE.md
+Offline schema terms are in licenses/OpenMapTiles.txt.
+
+Online Great Britain postcode lookup
+Postcodes.io provides optional full postcode lookup for Great Britain. Contains Ordnance Survey data © Crown copyright and database right 2025. Contains Royal Mail data © Royal Mail copyright and database right 2025. Contains National Statistics data © Crown copyright and database right 2025. Contains NRS data © Crown copyright and database right 2025. Northern Ireland uses the bundled district index, named places and manual coordinates.
+https://postcodes.io/docs/licences/
+
+Propagation engines
+The Irregular Terrain Model is based on the US National Telecommunications and Information Administration point-to-point source and reference profiles, commit 62168e686e8af4a234cf3f8067d80b543a5d52ef. NTIA describes its employees' work as public domain within the United States and grants worldwide royalty-free distribution and adaptation rights in its release notice. The December 2026 port adapted linkage and array storage, added a numerical bridge, and compiled the solver to JavaScript. The compiled solver is distributed as itm.js.
+https://github.com/NTIA/itm/tree/62168e686e8af4a234cf3f8067d80b543a5d52ef
+Offline terms and disclaimer are in licenses/NTIA-ITM.txt.
+
+The P.1812-6 solver is derived from CRC-COVLIB, commit eb0836dad95f7d7e640d9c974618ac8eb8b5127d. Copyright (c) 2024 His Majesty the King in Right of Canada, as represented by the Minister of Industry. The source files used for this solver are MIT licensed. The December 2026 bridge supplies the terrain, terminal and atmospheric parameters to the solver and compiles it to JavaScript. The public app uses fixed planning assumptions for inland refractivity. The compiled solver is distributed as p1812.js.
+https://github.com/ic-crc/crc-covlib/tree/eb0836dad95f7d7e640d9c974618ac8eb8b5127d
+https://www.itu.int/rec/R-REC-P.1812-6-202109-S/en
+Offline terms are in licenses/CRC-COVLIB-MIT.txt.
+
+The original P.1812 validation fixture (excluded from this distribution) is adapted from the MATLAB/Octave P.1812-6 implementation by Ivica Stevanovic, Swiss Federal Office of Communications, v6.1, commit 89cddd7aa593db587ddc172023477cd3a8f6ba2b. In December 2026 the validation profiles and reference losses were converted from CSV to JSON for regression tests. See the upstream project for its original terms.
+https://github.com/eeveetza/p1812/tree/89cddd7aa593db587ddc172023477cd3a8f6ba2b
+https://doi.org/10.5281/zenodo.6141558
+
+The two compiled solvers include their toolchain notices. Compilation used WASI SDK 34.0 and Binaryen 108. Applicable notices for LLVM, compiler-rt, libc++, wasi-libc, musl, Cloudlibc and Binaryen are reproduced in licenses/runtime-*.txt. The generated itm.js and p1812.js also retain embedded upstream notices.
+
+Vector tile decoder
+The bundled browser decoder contains Mapbox vector-tile 3.0.0 and pbf 5.2.1 under BSD 3-Clause, and Mapbox point-geometry 1.1.0 under ISC. Copyright (c) 2024 and 2026 Mapbox. The original notices and warranty disclaimers accompany the decoder in tile-decoder.js and licenses/Mapbox-vector-tile-decoder.txt.
+https://github.com/mapbox/vector-tile-js
+https://github.com/mapbox/pbf
+https://github.com/mapbox/point-geometry
+
+Fonts
+Barlow is © 2017 The Barlow Project Authors. IBM Plex Mono is © 2017 IBM Corp., with Reserved Font Name "Plex". The distributed font files use the SIL Open Font License 1.1. Font copyrights and the complete terms are included in the fonts directory and in licenses/Barlow-OFL.txt and licenses/IBM-Plex-Mono-OFL.txt.
+https://github.com/jpt/barlow
+https://github.com/IBM/plex
+
+Optional detailed terrain
+© Mapterhorn and participating elevation data providers. For each provider, the credit and licence are listed in licenses/Mapterhorn-sources.txt and https://mapterhorn.com/attribution/. The planner samples and rounds downloaded elevation values for offline study grids.
