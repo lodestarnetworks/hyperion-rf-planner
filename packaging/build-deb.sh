@@ -6,7 +6,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 out=${1:-"$root/build"}
 name=hyperion-rf-planner
 app_id=org.hyperionrf.Planner
-version=${VERSION:-1.2.4}
+version=${VERSION:-1.2.5}
 dpkg --validate-version "$version"
 
 tmp=$(mktemp -d)

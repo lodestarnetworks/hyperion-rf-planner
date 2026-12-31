@@ -1,4 +1,4 @@
-/* Browser-local project storage. The current-project pointer and the project itself
+/* Local project storage. The current-project pointer and the project itself
    are committed in the same IndexedDB transaction. Project JSON is also portable. */
 (function(root){
   'use strict';

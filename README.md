@@ -1,16 +1,28 @@
-# Hyperion RF Planner
+# Hyperion RF Planner for Ubuntu
 
-**Plan a mobile network anywhere in the world, straight from your browser.**
+**Plan a mobile network anywhere in the world, right on your Ubuntu PC.**
 
-Search for a city, place a mast and see how far the signal could travel. Turn the antenna, change the frequency or move the site and see the map change with you. Hyperion checks the path in both directions, from mast to phone and back again, so you can plan for service indoors and out.
+Place a mast, aim the antennas and see where a phone could get service, indoors and out. Hyperion brings 2G, 3G, 4G and 5G planning to a single desktop app. From the first terrain profile to a multi-site coverage map, the calculations run on your own PC.
 
-[**Launch the planner**](https://lodestarnetworks.github.io/hyperion-rf-planner/) &nbsp; | &nbsp; [Download for offline use](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest) &nbsp; | &nbsp; [Explore the radio models](MODELS.md)
+[**Download for Ubuntu (.deb)**](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/download/v1.2.5/hyperion-rf-planner_1.2.5_all.deb) &nbsp; | &nbsp; [Release notes and checksum](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/tag/v1.2.5) &nbsp; | &nbsp; [How it works](MODELS.md)
 
-No account, subscription or API key. Run the calculations on your own device, from a single rural site to a multi-carrier 2G, 3G, 4G or 5G study.
+Install once and take your maps into the field. The desktop app includes offline terrain and place search, with no account, subscription or API key required.
 
-[![An illustrative LTE signal map in Hyperion RF Planner](docs/coventry.png)](https://lodestarnetworks.github.io/hyperion-rf-planner/)
+![Hyperion RF Planner running on Ubuntu with an illustrative LTE signal map](docs/coventry.png)
 
 *An example LTE prediction for Coventry, UK. All three sites are fictional.*
+
+## Install on Ubuntu
+
+1. Download [hyperion-rf-planner_1.2.5_all.deb](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/download/v1.2.5/hyperion-rf-planner_1.2.5_all.deb).
+2. Open the file in Ubuntu’s software installer and select **Install**. Alternatively, open a terminal in the download folder and run the command below.
+3. Launch **Hyperion RF Planner** from **Applications**. The world map opens on first launch.
+
+```sh
+sudo apt install ./hyperion-rf-planner_1.2.5_all.deb
+```
+
+Tested on Ubuntu 24.04 LTS. The first install may need internet access for Ubuntu dependencies. After installation, you can plan offline and double-click a saved `.rfplan.json` study to reopen it.
 
 ## Start anywhere
 
@@ -23,7 +35,7 @@ To see a finished network first, select **Explore the Coventry example**. You ca
 
 ## From the world map to a single site
 
-The offline map includes global terrain and an index of more than 33,000 cities and towns outside the UK, plus a separate UK place index. Coordinates let you plan beyond named places. The first web visit loads the bundled datasets and may take a moment.
+The offline map includes global terrain and an index of more than 33,000 cities and towns outside the UK, plus a separate UK place index. Coordinates let you plan beyond named places.
 
 | Available worldwide | How to use it |
 | --- | --- |
@@ -34,7 +46,7 @@ The offline map includes global terrain and an index of more than 33,000 cities 
 
 **Regional detail varies.** Global fallback terrain has about 3.7 km between latitude samples and can smooth over local ridges. A finer prediction grid cannot recover features missing from the source terrain. Detailed offline roads and mapped land cover focus on the UK. Optional online street detail is available through OpenFreeMap. Population estimates use bundled residential census data for the UK, US including Puerto Rico, and Canada.
 
-Automatic mode selects ITU-R P.1812-6 for supported inland Midlands paths up to 6 GHz, Longley-Rice for other supported paths through 20 GHz and a 3GPP urban model for higher supported frequencies. Check [model assumptions](MODELS.md) and [data sources](dist/geo-sources.txt) before using a prediction for a deployment. Verify it against local measurements.
+Automatic mode selects ITU-R P.1812-6 for supported inland paths in the English Midlands up to 6 GHz, Longley-Rice for other supported paths through 20 GHz and a 3GPP urban model for higher supported frequencies. Check [model assumptions](MODELS.md) and [data sources](dist/geo-sources.txt) before using a prediction for a deployment. Verify it against local measurements.
 
 <details>
 <summary><strong>See the same network in the indoor and outdoor service view</strong></summary>
@@ -45,31 +57,23 @@ Dark blue shows predicted indoor and outdoor service. Light blue indicates outdo
 
 </details>
 
-## Run offline
+## Save and share a study
 
-Download the [portable ZIP](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest), extract the entire folder and open `index.html`.
+Use **Save project file** to take an editable study to another PC. Export a PNG for a report or send served grid points to a GIS as CSV or GeoJSON. Check project files for site coordinates, notes and imported measurements before sharing them.
 
-On Ubuntu, download the [Debian package](https://github.com/lodestarnetworks/hyperion-rf-planner/releases/latest). In the download directory, run the command below and open **Hyperion RF Planner** from Applications.
+The reference map opens offline. Projects and calculations stay on the PC. Optional online street detail sends tile coordinates to OpenFreeMap, terrain downloads request tiles from Mapterhorn and full Great Britain postcode lookups use Postcodes.io.
 
-```sh
-sudo apt install ./hyperion-rf-planner_1.2.4_all.deb
-```
+## Build the Ubuntu package
 
-The reference map opens offline. Calculations and project storage stay on your device. Save a project file before clearing browser data. Online street detail sends tile coordinates to OpenFreeMap, detailed terrain downloads request tiles from Mapterhorn and full Great Britain postcode lookups use Postcodes.io. Your project exports can include site locations, notes and imported measurements.
+[planner.py](planner.py) opens a GTK 3 desktop window with an embedded WebKitGTK view. The app reads its interface, calculation engines and map layers directly from [dist](dist). It runs without a local server.
 
-## Work with the code
-
-The browser application lives in [dist](dist) and runs without a build step. To serve it locally, run the following from the repository root and visit [localhost](http://127.0.0.1:8000/).
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
-
-Use Node.js 22 or later for the tests. The Ubuntu build uses `dpkg-deb` and the GTK / WebKit launcher in [planner.py](planner.py).
+The build uses standard Ubuntu packaging tools. Node.js 22 or newer is needed only to run the tests.
 
 ```sh
 node --test tests/*.test.cjs
 ./packaging/build-deb.sh
+sudo apt install ./build/hyperion-rf-planner_1.2.5_all.deb
+hyperion-rf-planner
 ```
 
 The repository includes the editable application, desktop launcher, precompiled JavaScript propagation engines and processed data layers. The original solver build tools and atlas generation scripts are outside this distribution.

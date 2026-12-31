@@ -2,7 +2,7 @@ Hyperion RF Planner
 Licences and credits
 
 Original application software
-Copyright (c) 2026 Hyperion RF Planner contributors. The original web, desktop and Android application code is available under the MIT licence. The full grant and warranty disclaimer are in licenses/Hyperion-RF-Planner-MIT.txt. The components and datasets below carry their own terms. User projects, imported terrain, measurements and exports can contain additional data supplied by their authors.
+Copyright (c) 2026 Hyperion RF Planner contributors. The original desktop application code is available under the MIT licence. The full grant and warranty disclaimer are in licenses/Hyperion-RF-Planner-MIT.txt. The components and datasets below carry their own terms. User projects, imported terrain, measurements and exports can contain additional data supplied by their authors.
 
 UK open mapping and elevation
 Contains OS data © Crown copyright and database right 2026.
@@ -91,7 +91,7 @@ https://doi.org/10.5281/zenodo.6141558
 The two compiled solvers include their toolchain notices. Compilation used WASI SDK 34.0 and Binaryen 108. Applicable notices for LLVM, compiler-rt, libc++, wasi-libc, musl, Cloudlibc and Binaryen are reproduced in licenses/runtime-*.txt. The generated itm.js and p1812.js also retain embedded upstream notices.
 
 Vector tile decoder
-The bundled browser decoder contains Mapbox vector-tile 3.0.0 and pbf 5.2.1 under BSD 3-Clause, and Mapbox point-geometry 1.1.0 under ISC. Copyright (c) 2024 and 2026 Mapbox. The original notices and warranty disclaimers accompany the decoder in tile-decoder.js and licenses/Mapbox-vector-tile-decoder.txt.
+The bundled vector tile decoder contains Mapbox vector-tile 3.0.0 and pbf 5.2.1 under BSD 3-Clause, and Mapbox point-geometry 1.1.0 under ISC. Copyright (c) 2024 and 2026 Mapbox. The original notices and warranty disclaimers accompany the decoder in tile-decoder.js and licenses/Mapbox-vector-tile-decoder.txt.
 https://github.com/mapbox/vector-tile-js
 https://github.com/mapbox/pbf
 https://github.com/mapbox/point-geometry
